@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dvwa
+  namespace: dvwa-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dvwa
+  template:
+    metadata:
+      labels:
+        app: dvwa
+    spec:
+      containers:
+        - name: dvwa
+          image: ghcr.io/digininja/dvwa:latest
+          ports:
+            - containerPort: 80
+          env:
+            - name: DB_SERVER
+              value: db
+
+            - name: DB_PORT
+              value: "3306"
+            
+            - name: DB_DATABASE
+              value: dvwa
+
+            - name: DB_USER
+              value: dvwa
+              
+            - name: DEFAULT_SECURITY_LEVEL
+              value: low
+            
+          envFrom:
+            - secretRef:
+                name: dvwa-db-credentials
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 20
+            periodSeconds: 10
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dvwa-service
+  namespace: dvwa-lab
+spec:
+  type: ClusterIP
+  selector:
+    app: dvwa
+  ports:
+    - port: 80
+      targetPort: 80
