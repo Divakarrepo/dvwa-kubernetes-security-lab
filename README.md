@@ -625,27 +625,29 @@ Add your actual project screenshots to the `screenshots/` directory.
 
 ### Project Evidence
 
-Once the screenshots are added, they can be displayed here:
+### 1. Minikube Cluster
+![Minikube Cluster](./screenshots/01-minikube-cluster.png)
 
-```markdown
-![Minikube Cluster](screenshots/01-minikube-cluster.png)
+### 2. Kubernetes Pods
+![Kubernetes Pods](./screenshots/02-kubernetes-pods.png)
 
-![Kubernetes Pods](screenshots/02-kubernetes-pods.png)
+### 3. DVWA Login
+![DVWA Login](./screenshots/03-dvwa-login.png)
 
-![DVWA Login](screenshots/03-dvwa-login.png)
+### 4. Database Setup
+![Database Setup](./screenshots/04-database-setup.png)
 
-![Database Setup](screenshots/04-database-setup.png)
+### 5. SQL Injection Demonstration
+![SQL Injection](./screenshots/05-sql-injection.png)
 
-![SQL Injection](screenshots/05-sql-injection.png)
+### 6. Reflected XSS Demonstration
+![Reflected XSS](./screenshots/06-reflected-xss.png)
 
-![Reflected XSS](screenshots/06-reflected-xss.png)
+### 7. OS Command Injection Demonstration
+![Command Injection](./screenshots/07-command-injection.png)
 
-![Command Injection](screenshots/07-command-injection.png)
-
-![Kubernetes Logs](screenshots/08-kubernetes-logs.png)
-```
-
----
+### 8. Kubernetes Logs
+![Kubernetes Logs](./screenshots/08-kubernetes-logs.png)
 
 # Learning Outcomes
 
